@@ -762,7 +762,10 @@ function currentMonth(){
    В режиме «только деньги» (игра «Камень») остаётся один текущий месяц */
 function monthsToShow(){
   var now = new Date(Date.now() + 3*3600*1000), cm = currentMonth(), list = [cm];
-  if (!MONEY_ONLY && (now.getUTCDate() >= 27 || (cm.y === 2026 && cm.m === 9))) list.push(cm.m === 11 ? {y:cm.y+1, m:0} : {y:cm.y, m:cm.m+1});
+  var next = cm.m === 11 ? {y:cm.y+1, m:0} : {y:cm.y, m:cm.m+1};
+  /* 30.11 Елена: в последние дни месяца уходящий месяц не показываем, только следующий */
+  if (!MONEY_ONLY && now.getUTCDate() >= 29) return [next];
+  if (!MONEY_ONLY && (now.getUTCDate() >= 27 || (cm.y === 2026 && cm.m === 9))) list.push(next);
   return list;
 }
 var BD = null, VIEW = monthsToShow();
